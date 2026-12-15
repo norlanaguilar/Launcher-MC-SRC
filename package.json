@@ -1,0 +1,56 @@
+{
+  "name": "launcher-mc",
+  "version": "1.0.12",
+  "description": "",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "build": {
+    "appId": "com.pendejos.launcher",
+    "productName": "Launcher MC",
+    "asarUnpack": [
+      "resources/java17/**/*",
+      "resources/java21/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Launcher MC",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "installerHeaderIcon": "resources/icon.ico"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "norlanaguilar",
+      "repo": "Launcher-MC"
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.4.3",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9",
+    "minecraft-launcher-core": "^3.18.2",
+    "minecraft-server-util": "^5.4.4",
+    "msmc": "^5.0.5",
+    "node-fetch": "^3.3.2",
+    "skinview3d": "^3.4.2",
+    "ssh2-sftp-client": "^12.1.1"
+  }
+}

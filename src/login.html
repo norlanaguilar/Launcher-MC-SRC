@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launcher MC</title>
+    <link rel="stylesheet" href="login.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="login-top-garland" aria-hidden="true"></div>
+    <div class="login-snow" aria-hidden="true">
+        <span class="flake" style="left:6%;font-size:15px;opacity:0.65;animation-duration:6.5s;animation-delay:-1s;">❄</span>
+        <span class="flake dot" style="left:16%;width:6px;height:6px;opacity:0.45;animation-duration:8s;animation-delay:-4s;"></span>
+        <span class="flake" style="left:27%;font-size:10px;opacity:0.5;animation-duration:7.2s;animation-delay:-2s;">❆</span>
+        <span class="flake dot" style="left:39%;width:8px;height:8px;opacity:0.35;filter:blur(1px);animation-duration:9.5s;animation-delay:-6s;"></span>
+        <span class="flake" style="left:53%;font-size:13px;opacity:0.6;animation-duration:6.8s;animation-delay:-3s;">❅</span>
+        <span class="flake" style="left:66%;font-size:9px;opacity:0.45;animation-duration:8.5s;animation-delay:-5s;">✦</span>
+        <span class="flake dot" style="left:78%;width:7px;height:7px;opacity:0.55;animation-duration:7.5s;animation-delay:-2.5s;"></span>
+        <span class="flake" style="left:91%;font-size:14px;opacity:0.55;animation-duration:9s;animation-delay:-7s;">❅</span>
+    </div>
+    
+    <div class="container">
+        <header class="header">
+            <h2 class="sub-title">MINECRAFT <span class="java-edition">JAVA EDITION</span></h2>
+            <h1 class="main-title">ZOMBIE APOCALYPSE</h1>
+            <p class="tagline"><i class="fa-solid fa-snowflake" style="color:#8be0ff;"></i> Sobrevive. Explora. Construye. <i class="fa-solid fa-candy-cane" style="color:#ff5555;"></i></p>
+        </header>
+
+        <main class="login-options" id="login-options">
+            <button class="btn btn-microsoft" id="btn-microsoft">
+                <div class="btn-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft">
+                </div>
+                <span>Iniciar sesión con Microsoft</span>
+                <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            </button>
+
+            <button class="btn btn-offline" id="btn-offline">
+                <div class="btn-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <span>Jugar sin conexión</span>
+                <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            </button>
+        </main>
+
+        <main class="offline-login" id="offline-login" style="display: none;">
+            <div class="input-group">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input type="text" id="username-input" placeholder="Nombre de usuario" autocomplete="off">
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-small btn-back" id="btn-back">
+                    <i class="fa-solid fa-arrow-left"></i> Volver
+                </button>
+                <button class="btn-small btn-play" id="btn-play">
+                    Jugar <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

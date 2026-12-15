@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Teko:wght@500;700&display=swap');
+
+:root {
+    --primary-red: #cc0000;
+    --dark-red: #8b0000;
+    --text-light: #f0f0f0;
+    --bg-dark: #121212;
+    --glass-bg: rgba(20, 20, 20, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --cyan: #00d2ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-dark);
+    /* Imagen de fondo limpia del usuario */
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('../resources/login_background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    color: var(--text-light);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, #000 100%);
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+    margin-bottom: 3rem;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.8);
+}
+
+.sub-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.java-edition {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ccc;
+    letter-spacing: 4px;
+    display: block;
+}
+
+.main-title {
+    font-family: 'Teko', sans-serif;
+    font-size: 5.5rem;
+    color: var(--primary-red);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 2px 2px 0px #000, -2px -2px 0px #000, 0 0 20px var(--dark-red);
+    margin: 0;
+    line-height: 1;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.login-options, .offline-login {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border-radius: 8px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+}
+
+.btn-microsoft:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+}
+
+.btn-offline:hover {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.3);
+}
+
+.btn-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+}
+
+.btn-icon img {
+    width: 100%;
+    height: 100%;
+}
+
+.btn-arrow {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.btn:hover .btn-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Offline Login Styles */
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 1.2rem;
+}
+
+#username-input {
+    width: 100%;
+    padding: 1.2rem 1.2rem 1.2rem 3rem;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #333;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.2rem;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#username-input:focus {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.4);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-small {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-back {
+    background: #333;
+    color: white;
+}
+
+.btn-back:hover {
+    background: #444;
+}
+
+.btn-play {
+    background: var(--dark-red);
+    color: white;
+    border: 1px solid var(--primary-red);
+}
+
+.btn-play:hover {
+    background: var(--primary-red);
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.5);
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.login-top-garland {
+    position: absolute;
+    top: -6px;
+    left: 0;
+    width: 100%;
+    height: 86px;
+    background-image: url("../resources/decor/garland-top.png");
+    background-repeat: repeat-x;
+    background-size: auto 86px;
+    background-position: top left;
+    pointer-events: none;
+    z-index: 5;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+}
+
+.login-snow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 170px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0) 100%);
+}
+
+.login-snow .flake {
+    position: absolute;
+    top: -15px;
+    color: rgba(255, 255, 255, 0.78);
+    animation: loginSnowfall linear infinite;
+}
+
+.login-snow .flake.dot {
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, rgba(215, 240, 255, 0.2) 100%);
+}
+
+@keyframes loginSnowfall {
+    0% { transform: translateY(-10px) translateX(0px) rotate(0deg); }
+    50% { transform: translateY(85px) translateX(16px) rotate(140deg); }
+    100% { transform: translateY(180px) translateX(-10px) rotate(300deg); }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launcher MC</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Sidebar (Left Panel) -->
+        <aside class="sidebar">
+            <div class="profile-section">
+                <img class="sidebar-garland-top" src="../resources/decor/garland-card.png" alt="" aria-hidden="true">
+                <div class="username" id="display-username">Jugador</div>
+                <div class="skin-face-wrapper">
+                    <img class="santa-hat-avatar" src="../resources/decor/santa-hat.svg" alt="" aria-hidden="true">
+                    <div class="skin-face">
+                        <img id="profile-skin-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23c6906b'/%3E%3Crect width='8' height='2' fill='%234a2f1d'/%3E%3Crect y='2' width='1' height='1' fill='%234a2f1d'/%3E%3Crect x='7' y='2' width='1' height='1' fill='%234a2f1d'/%3E%3Crect x='1' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='2' y='4' width='1' height='1' fill='%234a30a8'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%234a30a8'/%3E%3Crect x='6' y='4' width='1' height='1' fill='%23fff'/%3E%3Crect x='3' y='5' width='2' height='1' fill='%23a3684a'/%3E%3Crect x='2' y='6' width='4' height='1' fill='%236b3b24'/%3E%3C/svg%3E" alt="Skin">
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="sidebar-item active">
+                    <span class="nav-icon-wrap">
+                        <i class="fa-solid fa-house"></i>
+                        <img class="mini-santa-hat" src="../resources/decor/santa-hat.svg" alt="" aria-hidden="true">
+                    </span>
+                    <span>INICIO</span>
+                </div>
+                <div class="sidebar-item">
+                    <span class="nav-icon-wrap">
+                        <i class="fa-solid fa-shirt"></i>
+                        <img class="mini-santa-hat" src="../resources/decor/santa-hat.svg" alt="" aria-hidden="true">
+                    </span>
+                    <span>VESTIDOR</span>
+                </div>
+                <div class="sidebar-item" id="nav-ajustes">
+                    <span class="nav-icon-wrap">
+                        <i class="fa-solid fa-gear"></i>
+                        <img class="mini-santa-hat" src="../resources/decor/santa-hat.svg" alt="" aria-hidden="true">
+                    </span>
+                    <span>AJUSTES</span>
+                </div>
+                <div class="sidebar-item" id="nav-mods">
+                    <span class="nav-icon-wrap">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                        <img class="mini-santa-hat" src="../resources/decor/santa-hat.svg" alt="" aria-hidden="true">
+                    </span>
+                    <span>MODS</span>
+                </div>
+                <div class="sidebar-item" id="nav-consola">
+                    <span class="nav-icon-wrap">
+                        <i class="fa-solid fa-terminal"></i>
+                    </span>
+                    <span>CONSOLA</span>
+                </div>
+                <div class="sidebar-item" id="nav-recuerdos">
+                    <span class="nav-icon-wrap">
+                        <i class="fa-solid fa-images"></i>
+                    </span>
+                    <span>RECUERDOS</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-item" id="btn-check-updates" title="Buscar Actualizaciones">
+                    <i class="fa-solid fa-cloud-arrow-down" style="color: #fff;"></i>
+                    <span id="update-btn-text" style="color: #fff; font-weight: 700;">ACTUALIZAR</span>
+                    <div id="update-badge" style="display: none; position: absolute; top: 8px; right: 10px; background: red; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 12px; font-weight: bold; align-items: center; justify-content: center; font-family: sans-serif; box-shadow: 0 0 5px rgba(255,0,0,0.5);">!</div>
+                </div>
+                <div class="sidebar-item" id="btn-logout" style="color: #ff5555;">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>CERRAR SESIÓN</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- PANEL PRINCIPAL -->
+        <main class="main-content">
+            <!-- Guirnalda navideña superior con nieve, esferas y luces -->
+            <div class="main-top-garland" aria-hidden="true"></div>
+            <div class="snow-container" id="snow-container" aria-hidden="true"></div>
+            
+            <!-- VISTA: INICIO -->
+            <div id="view-inicio" class="view-container">
+                <!-- Top Half -->
+                <section class="hero-section">
+                </section>
+
+                <!-- Bottom Half -->
+                <section class="info-section" style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+                    <div class="jugar-garland-wrap">
+                        <button class="btn-jugar" id="btn-launch-game" style="width: auto; min-width: 400px; max-width: 100%; white-space: nowrap; padding-left: 76px; padding-right: 76px;">
+                            JUGAR
+                        </button>
+                        <img class="jugar-garland-img" src="../resources/decor/garland-jugar.png" alt="" aria-hidden="true">
+                    </div>
+
+                    <div class="info-cards-row" style="justify-content: center;">
+                        <div class="info-card tech-card">
+                            <img class="card-garland-top" src="../resources/decor/garland-card.png" alt="" aria-hidden="true">
+                            <i class="fa-solid fa-code-branch icon"></i>
+                            <div class="card-text">
+                                <span class="label">Versión</span>
+                                <span class="value">1.20.1</span>
+                            </div>
+                        </div>
+                        <div class="info-card tech-card">
+                            <img class="card-garland-top" src="../resources/decor/garland-card.png" alt="" aria-hidden="true">
+                            <i class="fa-solid fa-cubes icon"></i>
+                            <div class="card-text">
+                                <span class="label">Cargador de Mods</span>
+                                <span class="value">Forge</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VISTA: VESTIDOR -->
+            <div id="view-vestidor" class="view-container" style="display: none;">
+                <div class="vestidor-header">
+                    <h2>TU VESTIDOR</h2>
+                </div>
+                
+                <div class="vestidor-content">
+                    <!-- Visor Principal Central -->
+                    <div class="skin-viewer-main">
+                        <button class="nav-arrow left" id="btn-prev-skin"><i class="fa-solid fa-chevron-left"></i></button>
+                        
+                        <div class="canvas-wrapper" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                            <canvas id="skin-viewer"></canvas>
+                            <button id="btn-apply-skin" class="btn-primary" style="padding: 10px 20px; background: #4CAF50; border: none; border-radius: 4px; color: white; cursor: pointer; font-weight: bold; width: 100%;">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Aplicar
+                            </button>
+                        </div>
+                        
+                        <button class="nav-arrow right" id="btn-next-skin"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+
+                    <!-- Carrusel Inferior -->
+                    <div class="skin-strip-container">
+                        <div class="skin-strip" id="skin-carousel">
+                            <!-- Skin por defecto -->
+                            <div class="skin-slot active" data-url="https://textures.minecraft.net/texture/1a4af718455d4aab528e7a61f86fa25e6a369d1768dcb13f7df319a713eb810b">
+                                <img src="https://textures.minecraft.net/texture/1a4af718455d4aab528e7a61f86fa25e6a369d1768dcb13f7df319a713eb810b" alt="Skin">
+                            </div>
+                            <!-- Añadir -->
+                            <div class="skin-slot add-slot" id="btn-upload-skin" title="Subir nueva skin">
+                                <i class="fa-solid fa-plus"></i>
+                            </div>
+                        </div>
+                        <input type="file" id="skin-file-input" accept=".png" style="opacity: 0; position: absolute; z-index: -1;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: AJUSTES -->
+            <div id="view-ajustes" class="view-container" style="display: none; overflow-y: auto;">
+                <div class="vestidor-header">
+                    <h2>AJUSTES DEL LAUNCHER</h2>
+                </div>
+                
+                <div class="ajustes-grid">
+                    <!-- SECCIÓN DE RENDIMIENTO (RAM y Java) -->
+                    <div class="ajustes-box">
+                        <h3><i class="fa-solid fa-microchip"></i> Rendimiento y Java</h3>
+                        
+                        <div class="setting-item">
+                            <label>Memoria RAM Máxima <span id="ram-max-label" style="color: #aaa; font-size: 0.85em; font-weight: normal; margin-left: 5px;"></span></label>
+                            <div class="ram-control">
+                                <span id="ram-value">4 GB</span>
+                                <input type="range" id="ram-slider" min="2" max="16" step="1" value="4">
+                                <span id="ram-max-end">16 GB</span>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Ruta de Java (Opcional)</label>
+                            <div class="input-with-button">
+                                <input type="text" id="java-path" placeholder="Dejar en blanco para usar el del sistema">
+                                <button id="btn-browse-java" title="Buscar Java.exe"><i class="fa-solid fa-folder-open"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Argumentos JVM (Avanzado)</label>
+                            <input type="text" id="jvm-args" placeholder="-XX:+UseG1GC -Dsun.rmi.dgc.server.gcInterval=2147483646...">
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN DE PANTALLA -->
+                    <div class="ajustes-box">
+                        <h3><i class="fa-solid fa-display"></i> Juego y Pantalla</h3>
+                        
+                        <div class="setting-item horizontal">
+                            <label>Iniciar en Pantalla Completa</label>
+                            <label class="switch">
+                                <input type="checkbox" id="fullscreen-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item resolution-inputs">
+                            <label>Resolución Personalizada</label>
+                            <div class="res-inputs">
+                                <input type="number" id="res-width" placeholder="Ancho">
+                                <span>x</span>
+                                <input type="number" id="res-height" placeholder="Alto">
+                            </div>
+                        </div>
+
+                        <div class="setting-item horizontal">
+                            <label>Cerrar Launcher al Iniciar Juego</label>
+                            <label class="switch">
+                                <input type="checkbox" id="close-launcher-toggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="ajustes-box">
+                        <h3><i class="fa-solid fa-volume-high"></i> Sonido y Comportamiento</h3>
+                        
+                        <div class="setting-item">
+                            <label>Volumen de la Música</label>
+                            <div class="ram-control" style="align-items: center; display: flex; gap: 10px;">
+                                <i class="fa-solid fa-volume-off" style="color: #aaa;"></i>
+                                <input type="range" id="music-volume" min="0" max="1" step="0.01" value="0.2">
+                                <i class="fa-solid fa-volume-high" style="color: #aaa;"></i>
+                            </div>
+                        </div>
+
+                        <div class="setting-item" style="flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; margin-top: 5px;">
+                            <input type="checkbox" id="music-mute" style="width: 20px; height: 20px; cursor: pointer;">
+                            <label for="music-mute" style="margin: 0; cursor: pointer;">Mutear música de fondo</label>
+                        </div>
+                        
+                        <div class="setting-item" style="flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; margin-top: 20px;">
+                            <input type="checkbox" id="hide-launcher" style="width: 20px; height: 20px; cursor: pointer;">
+                            <label for="hide-launcher" style="margin: 0; cursor: pointer;">Ocultar launcher mientras se juega</label>
+                        </div>
+                    </div>
+                    
+                    <!-- SECCIÓN DE ARCHIVOS -->
+                    <div class="ajustes-box full-width">
+                        <h3><i class="fa-solid fa-folder-tree"></i> Directorio del Juego</h3>
+                        <div class="setting-item">
+                            <label>Ruta de instalación (.minecraft)</label>
+                            <div class="input-with-button">
+                                <input type="text" id="game-dir" value="%appdata%\.minecraft" readonly>
+                                <button id="btn-browse-dir" title="Cambiar Directorio"><i class="fa-solid fa-folder-open"></i></button>
+                            </div>
+                        </div>
+                        <div class="setting-item" style="margin-top: 15px;">
+                            <button id="btn-force-update-mods" class="btn-primary" style="padding: 10px; background: #ff9800; border: none; border-radius: 4px; cursor: pointer; color: white; font-weight: bold;">
+                                <i class="fa-solid fa-sync"></i> Reinstalar/Actualizar Mods
+                            </button>
+                            <p style="font-size: 0.8rem; color: #aaa; margin-top: 5px;">Al dar clic, se descargarán las últimas versiones en el próximo inicio del juego.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: MODS -->
+            <div id="view-mods" class="view-container" style="display: none;">
+                <div class="vestidor-header">
+                    <h2>GESTOR DE MODS</h2>
+                </div>
+                <div class="ajustes-box full-width mods-card-box">
+                    <div class="mods-card-header">
+                        <h3 style="margin-bottom: 0;">Mods Descargados</h3>
+                        <div class="mods-actions">
+                            <button id="btn-force-update-mods" class="btn-upload" style="margin: 0; padding: 6px 15px; font-size: 0.95rem;"><i class="fa-solid fa-cloud-arrow-down"></i> Forzar Actualización</button>
+                            <button id="btn-open-mods-folder" class="btn-upload" style="margin: 0; padding: 6px 15px; font-size: 0.95rem;"><i class="fa-solid fa-folder-open"></i> Abrir Carpeta</button>
+                        </div>
+                    </div>
+                    <div id="mods-list-container" class="mods-grid-container">
+                        <p style="color: var(--text-dim); text-align: center; width: 100%; padding: 40px 0;">Cargando mods...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA: CONSOLA -->
+            <div id="view-consola" class="view-container" style="display: none; flex-direction: column;">
+                <div class="vestidor-header">
+                    <h2>REGISTRO DEL SISTEMA</h2>
+                </div>
+                <div class="console-box">
+                    <div class="console-box-header">
+                        <span style="color: var(--text-dim); font-size: 0.9rem;"><i class="fa-solid fa-terminal" style="margin-right: 6px; color: #cc0000;"></i>Minecraft Launcher Core Output</span>
+                        <div class="console-actions">
+                            <button id="btn-copy-console" class="console-action-btn" title="Copiar registro"><i class="fa-regular fa-copy"></i> Copiar</button>
+                            <button id="btn-clear-console" class="console-action-btn" title="Limpiar consola"><i class="fa-solid fa-trash-can"></i> Limpiar</button>
+                        </div>
+                    </div>
+                    <pre id="game-console-output"></pre>
+                </div>
+            </div>
+
+            <!-- VISTA: RECUERDOS -->
+            <div id="view-recuerdos" class="view-container" style="display: none; flex-direction: column;">
+                <div class="vestidor-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                    <h2>RECUERDOS</h2>
+                    <button id="btn-refresh-recuerdos" class="btn-upload" style="margin: 0; padding: 6px 12px; font-size: 0.85rem;" title="Actualizar"><i class="fa-solid fa-rotate"></i></button>
+                </div>
+                <div id="recuerdos-feed" class="insta-feed">
+                    <p style="color: var(--text-dim); text-align: center; width: 100%; padding: 40px 0;">Cargando publicaciones...</p>
+                </div>
+            </div>
+
+            <!-- Lightbox para ver Recuerdos en grande -->
+            <div id="recuerdo-lightbox" class="recuerdo-lightbox" style="display: none;">
+                <button id="lightbox-close" class="lightbox-close" title="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+                <button id="lightbox-prev" class="lightbox-nav prev" title="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="lightbox-content">
+                    <img id="lightbox-img" src="" alt="Recuerdo">
+                    <div id="lightbox-caption" class="lightbox-caption"></div>
+                </div>
+                <button id="lightbox-next" class="lightbox-nav next" title="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <!-- VISTA: ACTUALIZACIONES -->
+            <div id="view-actualizaciones" class="view-container" style="display: none; flex-direction: column; align-items: center; justify-content: center;">
+                <div class="update-card-box">
+                    <i class="fa-solid fa-cloud-arrow-down" style="font-size: 4rem; color: #4CAF50; margin-bottom: 20px;"></i>
+                    <h2 style="margin-bottom: 15px; color: #fff;">Centro de Actualizaciones</h2>
+                    <p id="update-status-text" style="color: #ccc; margin-bottom: 25px; font-size: 1.1rem;">Presiona el botón para buscar nuevas versiones del launcher.</p>
+                    
+                    <div style="width: 100%; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden; margin-bottom: 20px;">
+                        <div id="update-progress-bar" style="width: 0%; height: 100%; background: #4CAF50; transition: width 0.3s ease;"></div>
+                    </div>
+                    
+                    <button id="btn-start-update" class="btn-primary" style="padding: 12px 30px; font-size: 1.1rem; border-radius: 6px; cursor: pointer; border: none; background: #4CAF50; color: white; font-weight: bold;">
+                        Buscar Actualizaciones
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Etiqueta de versión -->
+    <div style="position: absolute; bottom: 10px; right: 15px; color: rgba(255,255,255,0.3); font-size: 0.8rem; pointer-events: none; z-index: 9999; font-weight: bold;">
+        v1.0.9
+    </div>
+
+    <!-- Cargar libreria skinview3d -->
+    <script src="../node_modules/skinview3d/bundles/skinview3d.bundle.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
