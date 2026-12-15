@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
-const { spawn } = require('child_process');
+const { spawn, execFileSync } = require('child_process');
 
 class ForgeManager {
     static MC_VERSION = '1.20.1';
@@ -217,6 +217,14 @@ class ForgeManager {
         const jvmArgs = [];
         jvmArgs.push(`-Xmx${memory.max}`);
         jvmArgs.push(`-Xms${memory.min}`);
+        jvmArgs.push('-XX:+UseG1GC');
+        jvmArgs.push('-XX:+ParallelRefProcEnabled');
+        jvmArgs.push('-XX:MaxGCPauseMillis=50');
+        jvmArgs.push('-XX:+UnlockExperimentalVMOptions');
+        jvmArgs.push('-XX:+DisableExplicitGC');
+        jvmArgs.push('-XX:G1NewSizePercent=20');
+        jvmArgs.push('-XX:G1ReservePercent=20');
+        jvmArgs.push('-XX:G1HeapRegionSize=32M');
         jvmArgs.push('-XX:-UseAdaptiveSizePolicy');
         jvmArgs.push('-XX:-OmitStackTraceInFastThrow');
         jvmArgs.push(`-Djava.library.path=${path.join(sharedDir, 'natives', vanillaVersion)}`);
@@ -281,6 +289,8 @@ class ForgeManager {
                 fs.mkdirSync(gameDir, { recursive: true });
             }
 
+            this.ensureHighPerformanceGpu(javaPath, onLog);
+
             const mcProcess = spawn(javaPath, fullArgs, { cwd: gameDir });
 
             mcProcess.stdout.on('data', (data) => onLog(`[Forge] ${data.toString().trim()}`));
@@ -295,6 +305,37 @@ class ForgeManager {
                 reject(err);
             });
         });
+    }
+
+    static ensureHighPerformanceGpu(javaPath, onLog) {
+        if (process.platform !== 'win32' || !javaPath) return;
+        try {
+            const resolved = path.resolve(javaPath);
+            const dir = path.dirname(resolved);
+            const base = path.basename(resolved).toLowerCase();
+            const targets = new Set([resolved]);
+            if (base === 'java.exe') {
+                const sibling = path.join(dir, 'javaw.exe');
+                if (fs.existsSync(sibling)) targets.add(sibling);
+            } else if (base === 'javaw.exe') {
+                const sibling = path.join(dir, 'java.exe');
+                if (fs.existsSync(sibling)) targets.add(sibling);
+            }
+
+            for (const exePath of targets) {
+                try {
+                    execFileSync('reg.exe', [
+                        'add',
+                        'HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences',
+                        '/v', exePath,
+                        '/t', 'REG_SZ',
+                        '/d', 'GpuPreference=2;',
+                        '/f'
+                    ], { stdio: 'ignore', windowsHide: true });
+                } catch {}
+            }
+            if (onLog) onLog('[Forge] GPU de alto rendimiento configurada para Java.');
+        } catch {}
     }
 }
 

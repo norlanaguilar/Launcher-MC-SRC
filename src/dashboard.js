@@ -389,7 +389,7 @@
             btnLaunchGame.innerHTML = 'VERIFICANDO FORGE...';
             await ipcRenderer.invoke('forge:install', finalJavaPath, sharedDir);
 
-            const PACK_VERSION = 'server-navideno-1.20.1-v1';
+            const PACK_VERSION = 'server-navideno-1.20.1-v2';
             const packMarkerPath = path.join(forgeDir, '.pack-version');
             const currentPackVersion = fs.existsSync(packMarkerPath) ? fs.readFileSync(packMarkerPath, 'utf8').trim() : '';
             const needsPackSync = currentPackVersion !== PACK_VERSION;

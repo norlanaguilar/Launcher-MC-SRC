@@ -25,15 +25,15 @@ public class TurboConfig {
         BUILDER.push("TurboShaders");
 
         ENABLED = BUILDER.comment("Activar optimizaciones de TurboShaders").define("enabled", true);
-        PRESET = BUILDER.comment("Perfil de rendimiento").defineEnum("preset", Preset.BALANCED);
+        PRESET = BUILDER.comment("Perfil de rendimiento").defineEnum("preset", Preset.MAX_FPS);
 
-        BLOCK_ENTITY_DISTANCE = BUILDER.defineInRange("blockEntityMaxDistance", 56, 16, 160);
-        SHADOW_BLOCK_ENTITY_DISTANCE = BUILDER.defineInRange("shadowBlockEntityMaxDistance", 28, 8, 96);
-        ENTITY_DISTANCE = BUILDER.defineInRange("entityMaxDistance", 64, 24, 160);
-        SHADOW_ENTITY_DISTANCE = BUILDER.defineInRange("shadowEntityMaxDistance", 32, 8, 96);
-        ITEM_DISTANCE = BUILDER.defineInRange("itemMaxDistance", 28, 12, 96);
-        PARTICLE_DISTANCE = BUILDER.defineInRange("particleMaxDistance", 36, 12, 96);
-        MAX_PARTICLES = BUILDER.defineInRange("maxActiveParticles", 1200, 200, 8000);
+        BLOCK_ENTITY_DISTANCE = BUILDER.defineInRange("blockEntityMaxDistance", 32, 16, 160);
+        SHADOW_BLOCK_ENTITY_DISTANCE = BUILDER.defineInRange("shadowBlockEntityMaxDistance", 12, 8, 96);
+        ENTITY_DISTANCE = BUILDER.defineInRange("entityMaxDistance", 42, 24, 160);
+        SHADOW_ENTITY_DISTANCE = BUILDER.defineInRange("shadowEntityMaxDistance", 16, 8, 96);
+        ITEM_DISTANCE = BUILDER.defineInRange("itemMaxDistance", 18, 12, 96);
+        PARTICLE_DISTANCE = BUILDER.defineInRange("particleMaxDistance", 20, 12, 96);
+        MAX_PARTICLES = BUILDER.defineInRange("maxActiveParticles", 400, 200, 8000);
         CULL_BEHIND_CAMERA = BUILDER.define("cullBehindCamera", true);
 
         BUILDER.pop();
@@ -44,13 +44,13 @@ public class TurboConfig {
         PRESET.set(preset);
         switch (preset) {
             case MAX_FPS -> {
-                BLOCK_ENTITY_DISTANCE.set(36);
-                SHADOW_BLOCK_ENTITY_DISTANCE.set(16);
-                ENTITY_DISTANCE.set(48);
-                SHADOW_ENTITY_DISTANCE.set(20);
-                ITEM_DISTANCE.set(20);
-                PARTICLE_DISTANCE.set(24);
-                MAX_PARTICLES.set(600);
+                BLOCK_ENTITY_DISTANCE.set(32);
+                SHADOW_BLOCK_ENTITY_DISTANCE.set(12);
+                ENTITY_DISTANCE.set(42);
+                SHADOW_ENTITY_DISTANCE.set(16);
+                ITEM_DISTANCE.set(18);
+                PARTICLE_DISTANCE.set(20);
+                MAX_PARTICLES.set(400);
                 CULL_BEHIND_CAMERA.set(true);
             }
             case BALANCED -> {
