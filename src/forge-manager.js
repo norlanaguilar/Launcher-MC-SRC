@@ -5,7 +5,7 @@ const { spawn, execFileSync } = require('child_process');
 
 class ForgeManager {
     static MC_VERSION = '1.20.1';
-    static FORGE_VERSION = '47.3.0';
+    static FORGE_VERSION = '47.4.28';
     static FORGE_FULL_VERSION = `${this.MC_VERSION}-forge-${this.FORGE_VERSION}`;
     static INSTALLER_URL = `https://maven.minecraftforge.net/net/minecraftforge/forge/${this.MC_VERSION}-${this.FORGE_VERSION}/forge-${this.MC_VERSION}-${this.FORGE_VERSION}-installer.jar`;
 
