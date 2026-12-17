@@ -482,7 +482,26 @@
                 logConsole('[Launcher] Configuración ya está instalada. Omitiendo descarga.');
             }
 
-            if (needsPackSync && modsOk && shadersOk && rpOk && configOk) {
+            // Descargar e instalar misiones (FTB Quests) y habilidades (Pufferfish's Skills) sin re-descargar mods/config completo
+            const QUESTS_SKILLS_VERSION = 'quests-skills-v1';
+            const qsMarkerPath = path.join(forgeDir, '.quests-skills-version');
+            const currentQsVersion = fs.existsSync(qsMarkerPath) ? fs.readFileSync(qsMarkerPath, 'utf8').trim() : '';
+            const needsQsSync = needsPackSync || currentQsVersion !== QUESTS_SKILLS_VERSION
+                || !fs.existsSync(path.join(forgeDir, 'config', 'ftbquests', 'quests', 'data.snbt'))
+                || !fs.existsSync(path.join(forgeDir, 'config', 'puffish_skills', 'categories'));
+            let qsOk = true;
+            if (needsQsSync) {
+                btnLaunchGame.innerHTML = 'DESCARGANDO MISIONES...';
+                logConsole('[Launcher] Descargando misiones y árbol de habilidades...');
+                qsOk = await ipcRenderer.invoke('forge:download-zip', `${RELEASE_BASE}/quests_skills.zip`, forgeDir);
+                if (qsOk) {
+                    fs.writeFileSync(qsMarkerPath, QUESTS_SKILLS_VERSION);
+                }
+            } else {
+                logConsole('[Launcher] Misiones y habilidades ya están instaladas. Omitiendo descarga.');
+            }
+
+            if (needsPackSync && modsOk && shadersOk && rpOk && configOk && qsOk) {
                 fs.writeFileSync(packMarkerPath, PACK_VERSION);
             }
 
@@ -1514,6 +1533,7 @@
             const resourcepacksDir = require('path').join(forgeRoot, 'resourcepacks');
             const emotesDir = require('path').join(forgeRoot, 'emotes');
             const packMarker = require('path').join(forgeRoot, '.pack-version');
+            const qsMarker = require('path').join(forgeRoot, '.quests-skills-version');
             const fs = require('fs');
 
             const origHtml = btnForceUpdateMods.innerHTML;
@@ -1522,6 +1542,7 @@
 
             try {
                 if (fs.existsSync(packMarker)) fs.unlinkSync(packMarker);
+                if (fs.existsSync(qsMarker)) fs.unlinkSync(qsMarker);
                 if (fs.existsSync(modsDir)) {
                     fs.readdirSync(modsDir).forEach(f => {
                         if (f.endsWith('.jar')) fs.unlinkSync(require('path').join(modsDir, f));
