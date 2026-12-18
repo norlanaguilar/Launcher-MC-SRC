@@ -12,12 +12,25 @@
   "build": {
     "appId": "com.pendejos.launcher",
     "productName": "Launcher MC",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "resources/icon.ico",
+      "resources/icon.png",
+      "resources/decor/**/*",
+      "resources/login_background.jpg",
+      "resources/music/**/*",
+      "resources/sonido del boton jugar.mp3",
+      "resources/splash_screen.mp4",
+      "resources/java17/**/*",
+      "resources/java21/**/*"
+    ],
     "asarUnpack": [
       "resources/java17/**/*",
       "resources/java21/**/*"
     ],
     "directories": {
-      "output": "dist"
+      "output": "dist/release-1.0.18"
     },
     "win": {
       "target": "nsis",
@@ -37,7 +50,7 @@
     "publish": {
       "provider": "github",
       "owner": "norlanaguilar",
-      "repo": "Launcher-MC"
+      "repo": "Launcher-MC-SRC"
     }
   },
   "devDependencies": {

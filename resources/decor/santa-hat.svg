@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 54">
+      <defs>
+        <linearGradient id="hatRed" x1="15%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stop-color="#ff4545"/>
+          <stop offset="55%" stop-color="#cc0e0e"/>
+          <stop offset="100%" stop-color="#7a0404"/>
+        </linearGradient>
+        <linearGradient id="fur" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#d6e6f5"/>
+        </linearGradient>
+        <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.65"/>
+        </filter>
+      </defs>
+      <g filter="url(#sh)">
+        <path d="M12,37 C14,16 32,6 49,14 C54,17 55,22 52,25 C46,21 40,21 37,26 C39,28 45,32 46,37 Z" fill="url(#hatRed)"/>
+        <rect x="7" y="34" width="42" height="11" rx="5.5" fill="url(#fur)"/>
+        <circle cx="53" cy="24" r="6" fill="url(#fur)"/>
+      </g>
+    </svg>
