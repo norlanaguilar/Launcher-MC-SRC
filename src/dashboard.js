@@ -606,6 +606,18 @@
                     auth = JSON.parse(savedAccStr);
                 } catch(e) {}
             }
+
+            // Refresh Microsoft credentials immediately before starting Minecraft so
+            // online-mode servers receive a current Minecraft session token.
+            if (auth.user_properties) {
+                btnLaunchGame.innerHTML = 'RENOVANDO SESIÓN...';
+                logConsole('[Launcher] Renovando sesión de Microsoft antes de iniciar...');
+                auth = await ipcRenderer.invoke('auth:refresh-minecraft-account', auth);
+                localStorage.setItem('minecraft-account', JSON.stringify(auth));
+                localStorage.setItem('minecraft-username', auth.name);
+                if (auth.skinUrl) localStorage.setItem('minecraft-skin-url', auth.skinUrl);
+                logConsole('[Launcher] Sesión de Microsoft renovada.');
+            }
             
             const shouldHide = localStorage.getItem('hide-launcher') === 'true';
             if (shouldHide) {

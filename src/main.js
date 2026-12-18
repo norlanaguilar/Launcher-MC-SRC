@@ -414,7 +414,8 @@ ipcMain.handle('auth:microsoft', async () => {
         const authManager = new msmc.Auth("select_account");
         const xboxManager = await authManager.launch("electron");
         const token = await xboxManager.getMinecraft();
-        const mclcData = token.mclc();
+        // Keep MSMC's refresh token and expiration metadata with the launcher account.
+        const mclcData = token.mclc(true);
         const activeSkin = token.profile?.skins?.find(s => s.state === 'ACTIVE') || token.profile?.skins?.[0];
         let skinUrl = activeSkin?.url ? activeSkin.url.replace(/^http:\/\//i, 'https://') : null;
         if (!skinUrl && mclcData?.uuid) {
@@ -424,6 +425,28 @@ ipcMain.handle('auth:microsoft', async () => {
     } catch (e) {
         console.error("Microsoft auth error:", e);
         return null;
+    }
+});
+
+ipcMain.handle('auth:refresh-minecraft-account', async (_event, account) => {
+    if (!account?.user_properties || !account?.meta?.refresh) {
+        throw new Error('La sesión Microsoft guardada no tiene token de renovación. Cierra sesión en el launcher e inicia sesión con Microsoft otra vez.');
+    }
+
+    try {
+        const msmc = require('msmc');
+        const authManager = new msmc.Auth('select_account');
+        // Refresh the Microsoft/Xbox chain first, then request a new Minecraft access token.
+        const xboxManager = await authManager.refresh(account.meta.refresh);
+        const token = await xboxManager.getMinecraft();
+        const refreshedAccount = token.mclc(true);
+        const activeSkin = token.profile?.skins?.find(s => s.state === 'ACTIVE') || token.profile?.skins?.[0];
+        let skinUrl = activeSkin?.url ? activeSkin.url.replace(/^http:\/\//i, 'https://') : null;
+        if (!skinUrl && refreshedAccount.uuid) skinUrl = await fetchMojangSkinUrl(refreshedAccount.uuid);
+        return { ...refreshedAccount, skinUrl };
+    } catch (error) {
+        console.error('Microsoft token refresh failed:', error?.message || error);
+        throw new Error('No se pudo renovar la sesión Microsoft. Cierra sesión en el launcher e inicia sesión con Microsoft otra vez.');
     }
 });
 
