@@ -1,6 +1,6 @@
 {
   "name": "launcher-mc",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "",
   "main": "src/main.js",
   "type": "commonjs",
@@ -30,7 +30,7 @@
       "resources/java21/**/*"
     ],
     "directories": {
-      "output": "dist/release-1.0.20"
+      "output": "dist/release-1.0.21"
     },
     "win": {
       "target": "nsis",

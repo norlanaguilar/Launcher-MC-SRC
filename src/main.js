@@ -128,6 +128,8 @@ autoUpdater.on('update-downloaded', () => {
 
 const { dialog, net } = require('electron');
 
+ipcMain.handle('app:get-version', () => app.getVersion());
+
 ipcMain.handle('github:upload-skin', async (event, username, base64Data) => {
   const token = process.env.GITHUB_SKIN_TOKEN || '';
   const owner = 'norlanaguilar';

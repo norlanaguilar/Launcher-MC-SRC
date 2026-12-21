@@ -2,6 +2,10 @@
     // --- LÓGICA DE AUDIO ---
     const path = require('path');
     const { ipcRenderer } = require('electron');
+    ipcRenderer.invoke('app:get-version').then(version => {
+        const versionLabel = document.getElementById('launcher-version');
+        if (versionLabel && version) versionLabel.textContent = `v${version}`;
+    }).catch(error => console.warn('[Launcher] No se pudo leer la versión:', error));
     
     // Lista aleatoria de canciones navideñas en resources/music/
     const bgTracks = [
