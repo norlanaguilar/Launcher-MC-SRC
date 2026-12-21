@@ -389,7 +389,7 @@
             btnLaunchGame.innerHTML = 'VERIFICANDO FORGE...';
             await ipcRenderer.invoke('forge:install', finalJavaPath, sharedDir);
 
-            const PACK_VERSION = 'server-navideno-1.20.1-v4';
+            const PACK_VERSION = 'server-navideno-1.20.1-v5';
             const packMarkerPath = path.join(forgeDir, '.pack-version');
             const currentPackVersion = fs.existsSync(packMarkerPath) ? fs.readFileSync(packMarkerPath, 'utf8').trim() : '';
             const needsPackSync = currentPackVersion !== PACK_VERSION;
@@ -551,6 +551,22 @@
                     optData = optData.replace(/^lang:.*$/m, 'lang:es_mx');
                 } else {
                     optData += '\nlang:es_mx\n';
+                }
+                const fahhPackFile = path.join(resourcepacksPathDir, 'Fahh Death Sound.zip');
+                if (fs.existsSync(fahhPackFile)) {
+                    const resourcePacksLine = optData.match(/^resourcePacks:(.*)$/m);
+                    if (resourcePacksLine) {
+                        try {
+                            const selectedPacks = JSON.parse(resourcePacksLine[1]);
+                            const fahhPackId = 'file/Fahh Death Sound.zip';
+                            if (Array.isArray(selectedPacks) && !selectedPacks.includes(fahhPackId)) {
+                                selectedPacks.push(fahhPackId);
+                                optData = optData.replace(/^resourcePacks:.*$/m, `resourcePacks:${JSON.stringify(selectedPacks)}`);
+                            }
+                        } catch (e) {
+                            console.warn('[Launcher] No se pudo activar el paquete de sonido FAHHH:', e);
+                        }
+                    }
                 }
                 fs.writeFileSync(optionsPath, optData);
 
