@@ -1,0 +1,10 @@
+{
+  "entity.player.death": {
+    "sounds": [
+      {
+        "name": "minecraft:custom/player_death_fahh",
+        "stream": false
+      }
+    ]
+  }
+}
