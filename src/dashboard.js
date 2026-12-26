@@ -437,6 +437,27 @@
                 console.error('Error descargando mod Recuerdos:', e);
             }
 
+            // Asegurar mod CustomSkinLoader (solo cliente)
+            try {
+                if (!fs.existsSync(modsPathDir)) fs.mkdirSync(modsPathDir, { recursive: true });
+                const cslJarName = 'CustomSkinLoader_ForgeV2-14.28.jar';
+                const cslJarPath = path.join(modsPathDir, cslJarName);
+                if (!fs.existsSync(cslJarPath)) {
+                    logConsole('[Launcher] Descargando CustomSkinLoader...');
+                    let cResp = await fetch(`https://raw.githubusercontent.com/norlanaguilar/Launcher-MC-SRC/main/mods/${cslJarName}`);
+                    if (!cResp.ok) {
+                        cResp = await fetch('https://cdn.modrinth.com/data/idMHQ4n2/versions/Rcbx2QhV/CustomSkinLoader_ForgeV2-14.28.jar');
+                    }
+                    if (cResp.ok) {
+                        const buf = Buffer.from(await cResp.arrayBuffer());
+                        fs.writeFileSync(cslJarPath, buf);
+                        logConsole('[Launcher] CustomSkinLoader instalado.');
+                    }
+                }
+            } catch (e) {
+                console.error('Error descargando CustomSkinLoader:', e);
+            }
+
             // Eliminar mods problemáticos o pesados ("cigarette2", "skyvillages") si existieran
             try {
                 if (fs.existsSync(modsPathDir)) {
@@ -579,11 +600,13 @@
                 if (!fs.existsSync(cslDir)) fs.mkdirSync(cslDir, { recursive: true });
                 const cslConfigPath = path.join(cslDir, 'CustomSkinLoader.json');
                 const cslConfig = {
-                    "version": "14.12",
+                    "version": "14.28",
                     "loadlist": [
                         {
                             "name": "GitHubSkins",
                             "type": "Legacy",
+                            "checkPNG": false,
+                            "model": "auto",
                             "skin": "https://raw.githubusercontent.com/norlanaguilar/Launcher-MC-SRC/main/skins/{USERNAME}.png"
                         },
                         {

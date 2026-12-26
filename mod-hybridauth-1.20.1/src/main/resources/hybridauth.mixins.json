@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.pendejos.hybridauth.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "hybridauth.refmap.json",
+  "mixins": [
+    "ServerLoginPacketListenerImplMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
