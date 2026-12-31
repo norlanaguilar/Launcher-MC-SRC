@@ -603,6 +603,13 @@
                     "version": "14.28",
                     "loadlist": [
                         {
+                            "name": "SupabaseSkins",
+                            "type": "Legacy",
+                            "checkPNG": false,
+                            "model": "auto",
+                            "skin": "https://vqgfhssumzuxukwbhiop.supabase.co/storage/v1/object/public/recuerdos/skins/{USERNAME}.png"
+                        },
+                        {
                             "name": "GitHubSkins",
                             "type": "Legacy",
                             "checkPNG": false,

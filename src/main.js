@@ -131,52 +131,31 @@ const { dialog, net } = require('electron');
 ipcMain.handle('app:get-version', () => app.getVersion());
 
 ipcMain.handle('github:upload-skin', async (event, username, base64Data) => {
-  const token = process.env.GITHUB_SKIN_TOKEN || '';
-  const owner = 'norlanaguilar';
-  const repo = 'Launcher-MC-SRC';
-  const path = `skins/${username}.png`;
-  const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+  const cleanUser = String(username || '').trim();
+  if (!cleanUser || /[\\/]|(\.\.)/.test(cleanUser)) {
+      throw new Error('Nombre de usuario inválido para guardar la skin.');
+  }
 
   try {
-      // 1. Obtener el archivo actual (si existe) para tener el SHA
-      let sha = null;
-      const getRes = await fetch(url, {
-          headers: { 
-              'Authorization': `Bearer ${token}`, 
-              'User-Agent': 'Launcher-MC' 
-          }
-      });
-      
-      if (getRes.ok) {
-          const getData = await getRes.json();
-          sha = getData.sha;
+      const pureBase64 = String(base64Data || '').replace(/^data:image\/\w+;base64,/, "");
+      const fileBuf = Buffer.from(pureBase64, 'base64');
+      if (!fileBuf.length) {
+          throw new Error('La imagen de la skin está vacía.');
       }
 
-      // 2. Subir o actualizar el archivo
-      // base64Data viene como "data:image/png;base64,iVBORw0KGgo..." 
-      // y la API de GitHub necesita solo la cadena en base64 pura.
-      const pureBase64 = base64Data.replace(/^data:image\/png;base64,/, "");
-
-      const body = {
-          message: `Actualizando skin para el usuario ${username}`,
-          content: pureBase64,
-          branch: 'main'
-      };
-      if (sha) body.sha = sha;
-
-      const putRes = await fetch(url, {
-          method: 'PUT',
+      const upRes = await sbFetch(`/storage/v1/object/recuerdos/skins/${encodeURIComponent(cleanUser)}.png`, {
+          method: 'POST',
           headers: {
-              'Authorization': `Bearer ${token}`,
-              'Content-Type': 'application/json',
-              'User-Agent': 'Launcher-MC'
+              'Content-Type': 'image/png',
+              'x-upsert': 'true',
+              'cache-control': '0'
           },
-          body: JSON.stringify(body)
+          body: fileBuf
       });
 
-      if (!putRes.ok) {
-          const err = await putRes.text();
-          throw new Error('Error en API de GitHub: ' + err);
+      if (!upRes.ok) {
+          const err = await upRes.text();
+          throw new Error(`Error subiendo skin (${upRes.status}): ${err}`);
       }
 
       return true;

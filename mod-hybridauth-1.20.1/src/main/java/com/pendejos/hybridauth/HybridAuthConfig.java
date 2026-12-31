@@ -21,7 +21,7 @@ public class HybridAuthConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final List<String> DEFAULT_PREMIUM = List.of(
             "Baleada_Sencilla",
-            "ChAcKy",
+            "TheChAcKy",
             "HeartBlue4476",
             "Saul2417"
     );
